@@ -1,0 +1,49 @@
+# Bot version directories live separately, not in this repo
+idre/
+testing/sql-compare/chrome-cdp-profile/
+testing/sql-compare/sql-captures/
+testing/sql-compare/__pycache__/
+
+# Generated test artifacts
+testing/v10_harness/reports/
+testing/ultimate_v2/
+testing/ultimate_comparison/
+
+# Knowledge pipeline outputs (versioned separately if needed)
+scripts/build_knowledge/__pycache__/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets — be thorough; .env.txt has AWS/Stripe/SendGrid/CMS/GitHub credentials
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+
+# Existing testing artifacts (large/data); allow v10_harness/ source but not its reports
+testing/*
+!testing/v10_harness/
+testing/v10_harness/reports/*
+testing/v10_harness/**/__pycache__/
+extract_docx.py
+scripts/*
+!scripts/build_knowledge/
+!scripts/snapshot/
+scripts/build_knowledge/__pycache__/
+scripts/snapshot/__pycache__/
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code session state
+.claude/
+
+# Database snapshots (contain real client PHI/PII; never commit)
+.snapshots/
+*.sql
+*.sql.gz
